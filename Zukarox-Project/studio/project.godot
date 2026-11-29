@@ -1,4 +1,4 @@
-﻿config_version=5
+config_version=5
 [application]
 config/name="Zukarox Studio"
 run/main_scene="res://main.tscn"
