@@ -1,813 +1,892 @@
 <!DOCTYPE html>
-<html lang="pl" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zukarox — Graj, Twórz i Odkrywaj</title>
-    <!-- Tailwind CSS dla nowoczesnego, responsywnego interfejsu -->
+    <title>ZUKAROX - Free 3D Online Games & Building</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        zuk: {
-                            bg: '#0b0e14',
-                            card: '#131822',
-                            hover: '#1a2130',
-                            border: '#232c3d',
-                            accent: '#3b82f6',
-                            gold: '#f59e0b'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
+        /* Authentic 2011 Web 2.0 & Classic Portal Styling */
         body {
-            background-color: #0b0e14;
-            color: #f1f5f9;
-            overflow-x: hidden;
+            font-family: 'Source Sans 3', Tahoma, Verdana, Arial, sans-serif;
+            background-color: #dce4f0;
+            background-image: linear-gradient(180deg, #cfd9e8 0%, #e9eff7 350px, #dce4f0 100%);
+            color: #1e293b;
         }
-        /* Subtelne tło siatki w stylu gier 3D */
-        .bg-grid-pattern {
-            background-image: radial-gradient(rgba(59, 130, 246, 0.12) 1px, transparent 1px);
-            background-size: 24px 24px;
+
+        /* 2011 Dark Blue Glossy Top Header */
+        .header-2011 {
+            background: linear-gradient(180deg, #1b4d96 0%, #0f326b 50%, #0a234e 51%, #0d2c61 100%);
+            border-bottom: 3px solid #061736;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
         }
-        /* Animacja monety ZukCoin */
-        @keyframes floatCoin {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-2px); }
+
+        /* 2011 Sub-Navigation Bar */
+        .subnav-2011 {
+            background: linear-gradient(180deg, #2762b8 0%, #17448a 100%);
+            border-bottom: 1px solid #0b244d;
         }
-        .coin-float {
-            animation: floatCoin 2.5s ease-in-out infinite;
+
+        .nav-tab-2011 {
+            border-right: 1px solid rgba(255, 255, 255, 0.18);
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
+            transition: background 0.15s;
+        }
+        .nav-tab-2011:hover {
+            background: linear-gradient(180deg, #3575d1 0%, #1d52a3 100%);
+        }
+        .nav-tab-active {
+            background: linear-gradient(180deg, #ffffff 0%, #e6eef8 100%) !important;
+            color: #0a234e !important;
+            text-shadow: none !important;
+            font-weight: 700;
+        }
+
+        /* Classic 2011 Logo Styling */
+        .logo-2011-text {
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            text-shadow: 0 2px 0 #061530, 0 0 12px rgba(96, 165, 250, 0.45);
+        }
+
+        /* 2011 Glossy Buttons */
+        .btn-blue-2011 {
+            background: linear-gradient(180deg, #2b6cb0 0%, #1a4980 50%, #133966 51%, #1b4d87 100%);
+            border: 1px solid #0b2342;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+            color: #ffffff;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+        }
+        .btn-blue-2011:hover {
+            background: linear-gradient(180deg, #357ec7 0%, #205796 50%, #18467a 51%, #225ca1 100%);
+        }
+        .btn-blue-2011:active {
+            background: #103057;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-green-2011 {
+            background: linear-gradient(180deg, #48bb78 0%, #2f855a 50%, #276749 51%, #2f855a 100%);
+            border: 1px solid #1c4532;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.25);
+            color: #ffffff;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
+        }
+        .btn-green-2011:hover {
+            background: linear-gradient(180deg, #56c986 0%, #369666 50%, #2d7855 51%, #369666 100%);
+        }
+
+        .btn-white-2011 {
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+            border: 1px solid #94a3b8;
+            box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.1);
+            color: #0f294a;
+        }
+        .btn-white-2011:hover {
+            background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+        }
+
+        /* 2011 Box Panels & Beveled Inputs */
+        .panel-2011 {
+            background: #ffffff;
+            border: 1px solid #b6c5d8;
+            box-shadow: 0 1px 3px rgba(15, 41, 74, 0.08);
+        }
+        .panel-header-2011 {
+            background: linear-gradient(180deg, #f1f5fb 0%, #dbe5f2 100%);
+            border-bottom: 1px solid #b6c5d8;
+            color: #0d2c61;
+        }
+        .input-2011 {
+            border: 1px solid #94a3b8;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+            background: #ffffff;
+        }
+        .input-2011:focus {
+            outline: none;
+            border-color: #1b4d96;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1), 0 0 0 2px rgba(27, 77, 150, 0.25);
+        }
+
+        /* Game Card Hover 2011 */
+        .game-card-2011 {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .game-card-2011:hover {
+            border-color: #1b4d96;
+            box-shadow: 0 2px 8px rgba(13, 44, 97, 0.18);
         }
     </style>
 </head>
-<body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+<body class="min-h-screen flex flex-col">
 
-    <!-- POWIADOMIENIA TOAST (zamiast systemowego alert) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+    <!-- ==================== 2011 TOP BAR ==================== -->
+    <header class="header-2011 text-white">
+        <div class="max-w-5xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <!-- Cool Blocky 2011 ZUKAROX Logo -->
+            <a href="#" onclick="switchView('games'); return false;" class="flex items-center gap-2.5 group">
+                <div class="relative w-10 h-10 bg-gradient-to-b from-white via-blue-100 to-blue-200 border-2 border-[#061736] rounded-[4px] shadow-md flex items-center justify-center transform -rotate-3 group-hover:rotate-0 transition">
+                    <!-- Classic Studs on Top -->
+                    <div class="absolute -top-1.5 left-1.5 w-2 h-1 bg-white border border-[#061736] rounded-t-[1px]"></div>
+                    <div class="absolute -top-1.5 right-1.5 w-2 h-1 bg-white border border-[#061736] rounded-t-[1px]"></div>
+                    <span class="text-2xl font-black text-[#0d2c61] tracking-tighter leading-none" style="text-shadow: 1px 1px 0 #93c5fd;">Z</span>
+                </div>
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-1.5">
+                        <span class="logo-2011-text text-2xl sm:text-3xl text-white tracking-tight">ZUKAROX</span>
+                    </div>
+                    <span class="text-[11px] text-blue-200 -mt-1 font-semibold">Build, Play &amp; Explore 3D Worlds</span>
+                </div>
+            </a>
 
-    <!-- MODAL PROTOKOŁU .EXE (Launcher / Studio) -->
-    <div id="protocol-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-zuk-card border border-zuk-border rounded-2xl max-w-md w-full p-6 shadow-2xl">
-            <div class="flex items-center gap-3 mb-4">
-                <div id="modal-icon" class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <!-- User Wallet & Account Box (Visible when logged in) -->
+            <div id="user-header-box" class="hidden flex items-center gap-2 bg-[#071b3d]/80 border border-[#2c5aa0] rounded-[3px] px-3 py-1.5 text-xs">
+                <div class="flex items-center gap-1.5 pr-2.5 border-r border-[#2c5aa0]">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                    <span class="text-blue-200">Hi,</span>
+                    <strong id="header-username" class="text-white font-bold">Player</strong>
                 </div>
-                <div>
-                    <h3 id="modal-title" class="text-lg font-bold text-white">Uruchamianie Zukarox...</h3>
-                    <p id="modal-subtitle" class="text-xs text-slate-400">Wywoływanie aplikacji desktopowej (.exe)</p>
+
+                <!-- Zuxi Currency Display -->
+                <div class="flex items-center gap-1.5 pr-2.5 border-r border-[#2c5aa0]" title="Your Zuxi's Balance">
+                    <!-- Custom 2011 Zuxi Coin Icon -->
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="7" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>
+                        <text x="12" y="16" text-anchor="middle" fill="#451a03" font-size="11" font-weight="900" font-family="Arial">Z</text>
+                    </svg>
+                    <span id="header-zuxis" class="font-bold text-amber-300">100</span>
+                    <span class="text-amber-100 font-semibold">Zuxi's</span>
                 </div>
-            </div>
-            <div class="bg-zuk-bg border border-zuk-border rounded-xl p-3.5 mb-4 text-xs text-slate-300 space-y-2">
-                <p id="modal-desc">Przeglądarka próbuje otworzyć zainstalowany program na Twoim komputerze za pomocą protokołu systemowego.</p>
-                <div class="font-mono text-[11px] bg-black/50 text-blue-400 px-2.5 py-1.5 rounded border border-slate-800 break-all" id="modal-uri">
-                    zukarox://play
-                </div>
-            </div>
-            <div class="flex justify-end gap-2">
-                <button onclick="closeProtocolModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-white transition">
-                    Zamknij
+
+                <button onclick="logoutUser()" class="text-blue-200 hover:text-white underline font-semibold cursor-pointer">
+                    Log Out
                 </button>
             </div>
-        </div>
-    </div>
 
-    <!-- ===================================================================== -->
-    <!-- WIDOK 1: EKRAN LOGOWANIA I REJESTRACJI                                -->
-    <!-- ===================================================================== -->
-    <main id="auth-view" class="flex-1 flex items-center justify-center p-4">
-        <div class="w-full max-w-md">
-            <!-- Nagłówek marki -->
-            <div class="text-center mb-8">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 shadow-xl shadow-blue-500/20 mb-4 transform -rotate-3">
-                    <span class="text-3xl font-extrabold text-white tracking-tighter">Z</span>
-                </div>
-                <h1 class="text-3xl font-extrabold tracking-tight text-white">ZUKAROX</h1>
-                <p class="text-slate-400 text-sm mt-1">Twoja platforma gier 3D i własnych światów</p>
-            </div>
-
-            <!-- Karta formularza -->
-            <div class="bg-zuk-card border border-zuk-border rounded-3xl p-6 sm:p-8 shadow-2xl">
-                <!-- Przełącznik Logowanie / Rejestracja -->
-                <div class="grid grid-cols-2 gap-1 bg-zuk-bg p-1 rounded-xl border border-zuk-border mb-6">
-                    <button id="tab-login" onclick="switchAuthTab('login')" class="py-2 text-sm font-bold rounded-lg bg-blue-600 text-white transition">
-                        Logowanie
-                    </button>
-                    <button id="tab-register" onclick="switchAuthTab('register')" class="py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition">
-                        Rejestracja
-                    </button>
-                </div>
-
-                <!-- Formularz Logowania -->
-                <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Nazwa użytkownika</label>
-                        <input type="text" id="login-username" required placeholder="Wpisz swój nick..." class="w-full bg-zuk-bg border border-zuk-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Hasło</label>
-                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-zuk-bg border border-zuk-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition">
-                    </div>
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition mt-2">
-                        Wejdź do Zukarox
-                    </button>
-                </form>
-
-                <!-- Formularz Rejestracji -->
-                <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Wybierz nick gracza</label>
-                        <input type="text" id="reg-username" required minlength="3" maxlength="16" placeholder="np. Zuk4ro" class="w-full bg-zuk-bg border border-zuk-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Utwórz hasło</label>
-                        <input type="password" id="reg-password" required minlength="4" placeholder="Minimum 4 znaki" class="w-full bg-zuk-bg border border-zuk-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition">
-                    </div>
-                    <!-- Bonus powitalny -->
-                    <div class="flex items-center gap-2.5 bg-amber-500/10 border border-amber-500/25 rounded-xl p-3 text-xs text-amber-300">
-                        <span class="text-base">🪙</span>
-                        <span>Bonus na start: <strong>100 ZukCoins (ZC)</strong> za założenie konta!</span>
-                    </div>
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition">
-                        Załóż konto i odbierz 100 ZC
-                    </button>
-                </form>
-
-                <!-- Status połączenia z serwerem -->
-                <div class="mt-6 pt-4 border-t border-zuk-border flex items-center justify-between text-xs text-slate-400">
-                    <div class="flex items-center gap-2">
-                        <span id="server-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span id="server-status-text">Tryb lokalny (gotowy do testów)</span>
-                    </div>
-                    <button type="button" onclick="toggleServerConfig()" class="text-blue-400 hover:underline font-medium">
-                        Adres hostingu
-                    </button>
-                </div>
-
-                <!-- Ukryte pole konfiguracji URL serwera -->
-                <div id="server-config-box" class="hidden mt-3 pt-3 border-t border-zuk-border/60">
-                    <label class="block text-[11px] text-slate-400 mb-1">URL serwera gry (z Etapu 1/3):</label>
-                    <div class="flex gap-2">
-                        <input type="text" id="server-url-input" value="http://localhost:3000" class="flex-1 bg-zuk-bg border border-zuk-border rounded-lg px-2.5 py-1.5 text-xs text-white">
-                        <button type="button" onclick="saveServerUrl()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-semibold text-white">Zapisz</button>
-                    </div>
-                </div>
+            <!-- Guest Quick Info (Visible when logged out) -->
+            <div id="guest-header-box" class="text-xs text-blue-100 hidden sm:block">
+                <span>Online Builders: <strong class="text-white">1,428</strong></span>
+                <span class="mx-2 text-blue-400">|</span>
+                <span>Sign up for <strong class="text-amber-300">100 Free Zuxi's!</strong></span>
             </div>
         </div>
+
+        <!-- 2011 Sub-Navigation Bar (Logged In) -->
+        <nav id="main-subnav" class="subnav-2011 hidden">
+            <div class="max-w-5xl mx-auto px-3 flex flex-wrap items-center text-sm font-semibold text-white">
+                <button onclick="switchView('games')" id="tab-games" class="nav-tab-2011 nav-tab-active px-4 py-1.5 cursor-pointer">Games</button>
+                <button onclick="switchView('catalog')" id="tab-catalog" class="nav-tab-2011 px-4 py-1.5 cursor-pointer">Catalog</button>
+                <button onclick="switchView('build')" id="tab-build" class="nav-tab-2011 px-4 py-1.5 cursor-pointer">Build (Studio)</button>
+                <button onclick="switchView('profile')" id="tab-profile" class="nav-tab-2011 px-4 py-1.5 cursor-pointer">My Zukarox</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3 py-5">
+
+        <!-- 1. AUTHENTICATION / LANDING VIEW (2011 Portal Style) -->
+        <section id="auth-view" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <!-- Left Welcome Banner (7 cols) -->
+            <div class="md:col-span-7 panel-2011 rounded-[3px] overflow-hidden">
+                <div class="panel-header-2011 px-4 py-2 font-bold text-base flex items-center justify-between">
+                    <span>Welcome to Zukarox — The Online 3D Building Platform!</span>
+                    <span class="text-xs font-normal text-[#1b4d96]">Official Portal</span>
+                </div>
+                <div class="p-4 bg-white">
+                    <!-- Classic 2011 Blocky Scene SVG Showcase -->
+                    <div class="w-full h-48 rounded-[2px] border border-[#94a3b8] overflow-hidden relative bg-gradient-to-b from-[#60a5fa] via-[#93c5fd] to-[#dbeafe] mb-4 flex items-center justify-center">
+                        <svg class="w-full h-full" viewBox="0 0 500 180" preserveAspectRatio="xMidYMid slice">
+                            <!-- Classic 2011 Sky & Clouds -->
+                            <circle cx="430" cy="38" r="22" fill="#fef08a" opacity="0.9"/>
+                            <rect x="45" y="25" width="75" height="18" rx="2" fill="#ffffff" opacity="0.85"/>
+                            <rect x="60" y="17" width="45" height="14" rx="2" fill="#ffffff" opacity="0.9"/>
+                            <rect x="250" y="32" width="85" height="16" rx="2" fill="#ffffff" opacity="0.8"/>
+
+                            <!-- Classic Green Baseplate with Studs -->
+                            <polygon points="0,125 500,125 500,180 0,180" fill="#2e7d32"/>
+                            <line x1="0" y1="125" x2="500" y2="125" stroke="#1b5e20" stroke-width="2"/>
+                            <!-- Grid lines on baseplate -->
+                            <line x1="0" y1="142" x2="500" y2="142" stroke="#1b5e20" stroke-width="1" opacity="0.45"/>
+                            <line x1="0" y1="160" x2="500" y2="160" stroke="#1b5e20" stroke-width="1" opacity="0.45"/>
+
+                            <!-- Dark Blue & White Classic Brick Tower -->
+                            <rect x="85" y="65" width="55" height="60" fill="#0d2c61" stroke="#061530" stroke-width="2"/>
+                            <rect x="92" y="75" width="14" height="14" fill="#e0f2fe" stroke="#061530" stroke-width="1"/>
+                            <rect x="118" y="75" width="14" height="14" fill="#e0f2fe" stroke="#061530" stroke-width="1"/>
+                            <rect x="103" y="100" width="18" height="25" fill="#1e40af" stroke="#061530" stroke-width="1.5"/>
+                            <!-- Roof studs -->
+                            <rect x="92" y="60" width="12" height="5" fill="#1b4d96" stroke="#061530" stroke-width="1"/>
+                            <rect x="120" y="60" width="12" height="5" fill="#1b4d96" stroke="#061530" stroke-width="1"/>
+
+                            <!-- Classic 2011 Noob/Builder Character -->
+                            <!-- Legs -->
+                            <rect x="215" y="102" width="11" height="23" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+                            <rect x="228" y="102" width="11" height="23" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+                            <!-- Torso (Dark Blue) -->
+                            <rect x="213" y="76" width="28" height="26" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.5"/>
+                            <text x="227" y="93" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">Z</text>
+                            <!-- Arms -->
+                            <rect x="203" y="76" width="9" height="24" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+                            <rect x="242" y="76" width="9" height="24" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+                            <!-- Head -->
+                            <rect x="218" y="57" width="18" height="18" rx="3" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+                            <circle cx="223" cy="64" r="1.5" fill="#0f172a"/>
+                            <circle cx="231" cy="64" r="1.5" fill="#0f172a"/>
+                            <path d="M223 69 Q227 73 231 69" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+
+                            <!-- White & Blue Spawn Pad -->
+                            <rect x="330" y="117" width="70" height="8" fill="#ffffff" stroke="#0d2c61" stroke-width="1.5"/>
+                            <circle cx="365" cy="121" r="3" fill="#1b4d96"/>
+                        </svg>
+                        <div class="absolute bottom-2 right-2 bg-[#0d2c61]/90 text-white text-[11px] px-2.5 py-1 rounded-[2px] border border-white/40 font-semibold">
+                            Powered by Zukarox Engine 1.0 (.exe)
+                        </div>
+                    </div>
+
+                    <h2 class="text-lg font-bold text-[#0d2c61] mb-2">What is Zukarox?</h2>
+                    <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5 mb-4">
+                        <li><strong>Play Multiplayer Games:</strong> Click <span class="text-emerald-700 font-bold">PLAY</span> on any world to launch the Zukarox Client on your PC.</li>
+                        <li><strong>Build with Zukarox Studio:</strong> Design 3D brick maps, add spawns, and publish directly to the portal.</li>
+                        <li><strong>Earn &amp; Spend Zuxi's:</strong> Every new builder receives <strong>100 Zuxi's</strong> to customize their character in the Catalog!</li>
+                    </ul>
+
+                    <div class="bg-[#eef4fc] border border-[#b6c5d8] p-3 rounded-[2px] flex items-center justify-between text-xs">
+                        <div>
+                            <strong class="text-[#0d2c61] block">Desktop Applications Required for Full Gameplay:</strong>
+                            <span class="text-slate-600">ZukaroxLauncher.exe &amp; ZukaroxStudio.exe (Windows)</span>
+                        </div>
+                        <span class="px-2 py-1 bg-white border border-[#94a3b8] font-bold text-[#0d2c61]">v1.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Login / Sign Up Box (5 cols) -->
+            <div class="md:col-span-5 panel-2011 rounded-[3px] overflow-hidden">
+                <!-- Tabs -->
+                <div class="grid grid-cols-2 border-b border-[#b6c5d8] text-sm font-bold">
+                    <button id="auth-tab-login" onclick="toggleAuthMode('login')" class="py-2.5 bg-white text-[#0d2c61] border-r border-[#b6c5d8] cursor-pointer">
+                        Member Login
+                    </button>
+                    <button id="auth-tab-register" onclick="toggleAuthMode('register')" class="py-2.5 bg-[#e2eaf5] text-slate-600 hover:text-[#0d2c61] cursor-pointer">
+                        Sign Up (Free!)
+                    </button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" onsubmit="handleLogin(event)" class="p-4 space-y-3 bg-white">
+                    <div>
+                        <label class="block text-xs font-bold text-[#0d2c61] mb-1">Username:</label>
+                        <input type="text" id="login-username" required placeholder="Enter your username" class="input-2011 w-full px-2.5 py-1.5 text-sm rounded-[2px]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0d2c61] mb-1">Password:</label>
+                        <input type="password" id="login-password" required placeholder="••••••••" class="input-2011 w-full px-2.5 py-1.5 text-sm rounded-[2px]">
+                    </div>
+                    <div class="pt-1">
+                        <button type="submit" class="btn-blue-2011 w-full py-2 rounded-[3px] font-bold text-sm cursor-pointer">
+                            Sign In to Zukarox
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 text-center pt-1">
+                        New to Zukarox? <a href="#" onclick="toggleAuthMode('register'); return false;" class="text-[#1b4d96] underline font-semibold">Create a free account</a> and get 100 Zuxi's!
+                    </p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" onsubmit="handleRegister(event)" class="hidden p-4 space-y-3 bg-white">
+                    <div class="bg-amber-50 border border-amber-300 px-2.5 py-1.5 rounded-[2px] text-xs text-amber-900 font-semibold flex items-center gap-2">
+                        <span>★</span>
+                        <span>Starter Bonus: +100 Zuxi's included!</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0d2c61] mb-1">Choose Username:</label>
+                        <input type="text" id="reg-username" required minlength="3" maxlength="16" placeholder="e.g. BrickMaster2011" class="input-2011 w-full px-2.5 py-1.5 text-sm rounded-[2px]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0d2c61] mb-1">Create Password:</label>
+                        <input type="password" id="reg-password" required minlength="4" placeholder="Minimum 4 characters" class="input-2011 w-full px-2.5 py-1.5 text-sm rounded-[2px]">
+                    </div>
+                    <div class="pt-1">
+                        <button type="submit" class="btn-green-2011 w-full py-2 rounded-[3px] font-bold text-sm cursor-pointer">
+                            Create Free Account
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. PORTAL MAIN MENU VIEW (Logged In) -->
+        <section id="portal-view" class="hidden space-y-4">
+
+            <!-- ===== SUB-VIEW: GAMES CATALOG ===== -->
+            <div id="view-games" class="space-y-4">
+                <div class="panel-2011 rounded-[3px] overflow-hidden">
+                    <div class="panel-header-2011 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-bold text-base text-[#0d2c61]">Popular Games</h2>
+                            <span class="text-xs bg-white border border-[#94a3b8] px-2 py-0.5 rounded-[2px] text-slate-600 font-semibold">Multiplayer Ready</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <!-- Upload JSON Map from Studio -->
+                            <label class="btn-white-2011 px-2.5 py-1 rounded-[2px] text-xs font-bold cursor-pointer">
+                                + Upload Map (.json)
+                                <input type="file" accept=".json" onchange="uploadCustomMap(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Filter Bar -->
+                    <div class="bg-[#f8fafc] border-b border-[#cbd5e1] px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-slate-600">Genre:</span>
+                            <button onclick="filterGames('All')" class="px-2 py-0.5 rounded-[2px] bg-[#0d2c61] text-white font-bold cursor-pointer">All</button>
+                            <button onclick="filterGames('Classic')" class="px-2 py-0.5 rounded-[2px] bg-white border border-slate-300 hover:border-[#0d2c61] text-slate-700 font-semibold cursor-pointer">Classic</button>
+                            <button onclick="filterGames('Obby')" class="px-2 py-0.5 rounded-[2px] bg-white border border-slate-300 hover:border-[#0d2c61] text-slate-700 font-semibold cursor-pointer">Obby</button>
+                            <button onclick="filterGames('Town')" class="px-2 py-0.5 rounded-[2px] bg-white border border-slate-300 hover:border-[#0d2c61] text-slate-700 font-semibold cursor-pointer">Town &amp; City</button>
+                        </div>
+                        <input type="text" id="game-search" oninput="renderGames()" placeholder="Search games..." class="input-2011 px-2 py-1 text-xs rounded-[2px] w-44">
+                    </div>
+
+                    <!-- Games Grid -->
+                    <div id="games-grid" class="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 bg-white">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SUB-VIEW: ZUXI CATALOG / SHOP ===== -->
+            <div id="view-catalog" class="hidden">
+                <div class="panel-2011 rounded-[3px] overflow-hidden">
+                    <div class="panel-header-2011 px-4 py-2 flex items-center justify-between">
+                        <h2 class="font-bold text-base text-[#0d2c61]">Zukarox Avatar Catalog</h2>
+                        <div class="text-xs font-bold text-[#0d2c61] bg-white border border-[#94a3b8] px-2.5 py-1 rounded-[2px]">
+                            Your Balance: <span id="catalog-balance" class="text-amber-600">100</span> Zuxi's
+                        </div>
+                    </div>
+                    <div class="p-4 bg-white">
+                        <p class="text-xs text-slate-600 mb-3">
+                            Spend your <strong>Zuxi's</strong> on classic hats and torso colors! Equipped items appear on your character in-game.
+                        </p>
+                        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SUB-VIEW: BUILD / ZUKAROX STUDIO ===== -->
+            <div id="view-build" class="hidden">
+                <div class="panel-2011 rounded-[3px] overflow-hidden">
+                    <div class="panel-header-2011 px-4 py-2 font-bold text-base text-[#0d2c61]">
+                        Zukarox Studio (.exe) — Create Your Own 3D Place
+                    </div>
+                    <div class="p-5 bg-white grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-8 space-y-2.5">
+                            <h3 class="text-lg font-bold text-[#0d2c61]">Build Anything With Bricks!</h3>
+                            <p class="text-sm text-slate-700">
+                                Zukarox Studio is our standalone Windows desktop editor (<code class="bg-slate-100 px-1 border border-slate-300 text-xs">ZukaroxStudio.exe</code>). Place bricks, paint surfaces, test physics, and publish directly to Zukarox!
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <button onclick="launchDesktopApp('zukarox-studio://open', 'Zukarox Studio')" class="btn-blue-2011 px-4 py-2 rounded-[3px] font-bold text-sm cursor-pointer">
+                                    Launch Zukarox Studio (.exe)
+                                </button>
+                                <button onclick="claimDailyZuxis()" class="btn-white-2011 px-3 py-2 rounded-[3px] font-bold text-xs cursor-pointer">
+                                    Claim Daily Builder Bonus (+25 Zuxi's)
+                                </button>
+                            </div>
+                        </div>
+                        <div class="md:col-span-4 bg-[#eef4fc] border border-[#b6c5d8] p-3 rounded-[2px] text-xs space-y-1.5">
+                            <div class="font-bold text-[#0d2c61] border-b border-[#b6c5d8] pb-1">Studio Quick Guide:</div>
+                            <p>1. Open <strong>ZukaroxStudio.exe</strong>.</p>
+                            <p>2. Build on the Classic Baseplate.</p>
+                            <p>3. Export or Publish your map.</p>
+                            <p>4. Play with friends online!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SUB-VIEW: MY ZUKAROX PROFILE & SERVER CONFIG ===== -->
+            <div id="view-profile" class="hidden">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <!-- Avatar Card -->
+                    <div class="md:col-span-5 panel-2011 rounded-[3px] overflow-hidden">
+                        <div class="panel-header-2011 px-4 py-2 font-bold text-sm text-[#0d2c61]">
+                            Character Preview
+                        </div>
+                        <div class="p-4 bg-white flex flex-col items-center">
+                            <div id="avatar-preview-box" class="w-44 h-48 bg-gradient-to-b from-[#e2e8f0] to-[#cbd5e1] border border-[#94a3b8] rounded-[2px] flex items-center justify-center mb-3">
+                                <!-- Dynamic 2011 Blocky Character SVG -->
+                            </div>
+                            <h3 id="profile-username" class="font-bold text-base text-[#0d2c61]">Player</h3>
+                            <p class="text-xs text-slate-500">Zukarox Builder</p>
+                        </div>
+                    </div>
+
+                    <!-- Account & Hosting Settings -->
+                    <div class="md:col-span-7 panel-2011 rounded-[3px] overflow-hidden">
+                        <div class="panel-header-2011 px-4 py-2 font-bold text-sm text-[#0d2c61]">
+                            Account Stats &amp; Multiplayer Server Settings
+                        </div>
+                        <div class="p-4 bg-white space-y-3 text-sm">
+                            <div class="grid grid-cols-2 gap-2 bg-[#f8fafc] p-3 border border-slate-200 rounded-[2px] text-xs">
+                                <div>
+                                    <span class="text-slate-500 block">Wallet Balance:</span>
+                                    <strong class="text-amber-600 text-sm"><span id="profile-zuxis">100</span> Zuxi's</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 block">Equipped Hat:</span>
+                                    <strong id="profile-equipped" class="text-[#0d2c61] text-sm">None</strong>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-slate-200 pt-3">
+                                <label class="block text-xs font-bold text-[#0d2c61] mb-1">Multiplayer Hosting Server URL:</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="server-url-input" value="http://localhost:3000" class="input-2011 flex-1 px-2.5 py-1 text-xs rounded-[2px]">
+                                    <button onclick="saveServerUrl()" class="btn-blue-2011 px-3 py-1 rounded-[2px] text-xs font-bold cursor-pointer">Save</button>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-1">
+                                    Paste your Render.com / Railway hosting URL here so the Launcher connects to your online server.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- WIDOK 2: MAIN MENU (PORTAL GRACZA PO ZALOGOWANIU)                     -->
-    <!-- ===================================================================== -->
-    <div id="dashboard-view" class="hidden flex-1 flex flex-col">
-        <!-- GÓRNY PASEK NAWIGACJI -->
-        <header class="sticky top-0 z-30 bg-zuk-card/90 backdrop-blur-md border-b border-zuk-border px-4 sm:px-8 py-3">
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                <!-- Lewa strona: Logo + Zakładki -->
-                <div class="flex items-center gap-6">
-                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchMainTab('games')">
-                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-extrabold text-white shadow-md">
-                            Z
-                        </div>
-                        <span class="font-extrabold text-lg tracking-tight text-white hidden sm:inline">ZUKAROX</span>
-                    </div>
+    <!-- ==================== 2011 FOOTER ==================== -->
+    <footer class="bg-white border-t border-[#b6c5d8] mt-8 py-3 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-3 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>
+                &copy; <strong class="text-[#0d2c61]">Franciszek Węsierski</strong> — All Rights Reserved.
+            </div>
+            <div class="space-x-3 text-[#1b4d96]">
+                <a href="#" onclick="showNotice('Zukarox Rules: Be respectful, build cool worlds, and have fun!'); return false;" class="hover:underline">Terms of Service</a>
+                <span>|</span>
+                <a href="#" onclick="showNotice('Protocol Info: Games launch via zukarox:// and Studio via zukarox-studio://'); return false;" class="hover:underline">Launcher Help</a>
+            </div>
+        </div>
+    </footer>
 
-                    <nav class="flex items-center gap-1 bg-zuk-bg p-1 rounded-xl border border-zuk-border">
-                        <button id="nav-games" onclick="switchMainTab('games')" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs sm:text-sm font-bold transition">
-                            Gry
-                        </button>
-                        <button id="nav-shop" onclick="switchMainTab('shop')" class="px-4 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs sm:text-sm font-bold transition">
-                            Sklep i Awatar
-                        </button>
-                    </nav>
+    <!-- ==================== 2011 LAUNCHER / MESSAGE MODAL ==================== -->
+    <div id="modal-overlay" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="panel-2011 w-full max-w-md rounded-[3px] overflow-hidden shadow-2xl">
+            <div class="header-2011 px-3 py-2 text-white font-bold text-sm flex items-center justify-between">
+                <span id="modal-title">Zukarox Notification</span>
+                <button onclick="closeModal()" class="text-white hover:text-blue-200 font-bold cursor-pointer">✕</button>
+            </div>
+            <div class="p-4 bg-white text-sm text-slate-800 space-y-3">
+                <p id="modal-body">Loading...</p>
+                <div id="modal-progress-wrap" class="hidden">
+                    <div class="w-full h-4 bg-slate-200 border border-slate-400 rounded-[2px] overflow-hidden p-0.5">
+                        <div id="modal-progress-bar" class="h-full bg-gradient-to-r from-[#1b4d96] to-[#3b82f6] transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1 text-center">If ZukaroxLauncher.exe doesn't open, install the latest release from GitHub.</p>
                 </div>
-
-                <!-- Prawa strona: Studio .exe, Portfel ZC, Profil -->
-                <div class="flex items-center gap-3">
-                    <!-- Przycisk uruchamiający ZukaroxStudio.exe -->
-                    <button onclick="openStudioExe()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 text-xs font-bold transition" title="Uruchom edytor map ZukaroxStudio.exe">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                        <span class="hidden md:inline">Otwórz Studio (.exe)</span>
-                        <span class="md:hidden">Studio</span>
-                    </button>
-
-                    <!-- Portfel ZukCoins -->
-                    <div class="flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3.5 py-1.5 rounded-xl" title="Twoje ZukCoins">
-                        <div class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-[11px] font-black text-slate-950 shadow coin-float">
-                            Z
-                        </div>
-                        <span id="user-balance" class="text-sm font-extrabold text-amber-400">100 ZC</span>
-                    </div>
-
-                    <!-- Nazwa gracza + Wyloguj -->
-                    <div class="flex items-center gap-2.5 pl-2 border-l border-zuk-border">
-                        <div class="text-right hidden sm:block">
-                            <div id="user-display-name" class="text-xs font-bold text-white leading-tight">Gracz</div>
-                            <div class="text-[10px] text-emerald-400 font-semibold">● Online</div>
-                        </div>
-                        <button onclick="handleLogout()" class="p-2 rounded-xl bg-zuk-bg hover:bg-rose-500/20 border border-zuk-border hover:border-rose-500/40 text-slate-400 hover:text-rose-400 transition" title="Wyloguj się">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                        </button>
-                    </div>
+                <div class="flex justify-end pt-1">
+                    <button onclick="closeModal()" class="btn-blue-2011 px-4 py-1 rounded-[2px] text-xs font-bold cursor-pointer">OK</button>
                 </div>
             </div>
-        </header>
-
-        <!-- ZAWARTOŚĆ GŁÓWNA -->
-        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 flex-1">
-            
-            <!-- =============================================================== -->
-            <!-- ZAKŁADKA A: ODKRYWAJ GRY (MAIN MENU)                            -->
-            <!-- =============================================================== -->
-            <section id="section-games" class="space-y-8">
-                <!-- Baner powitalny -->
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-900/60 via-indigo-900/50 to-zuk-card border border-blue-500/30 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                    <div class="space-y-2 max-w-xl">
-                        <span class="inline-block px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold">
-                            Witaj ponownie, <span id="welcome-username">Graczu</span>!
-                        </span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                            Gotowy na nową przygodę w świecie 3D?
-                        </h2>
-                        <p class="text-sm text-slate-300">
-                            Wybierz grę poniżej, aby uruchomić <strong>ZukaroxLauncher.exe</strong> i połączyć się z serwerem multiplayer, albo otwórz Studio i zbuduj własną mapę.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-3 shrink-0">
-                        <button onclick="launchGame('obby-tower', 'Mega Obby Wieża')" class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center gap-2">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            <span>Szybka Gra</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Nagłówek listy gier + Dodawanie własnej mapy JSON -->
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <h3 class="text-xl font-extrabold text-white">Popularne Światy</h3>
-                        <p class="text-xs text-slate-400">Kliknij GRAJ, aby uruchomić klienta gry (.exe)</p>
-                    </div>
-                    <label class="cursor-pointer flex items-center gap-2 px-4 py-2 rounded-xl bg-zuk-card hover:bg-zuk-hover border border-zuk-border text-xs font-bold text-slate-200 transition">
-                        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                        <span>Wczytaj mapę (.json)</span>
-                        <input type="file" accept=".json" onchange="uploadCustomMap(event)" class="hidden">
-                    </label>
-                </div>
-
-                <!-- Siatka kafelków gier -->
-                <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Kafelki renderowane dynamicznie z JS -->
-                </div>
-            </section>
-
-            <!-- =============================================================== -->
-            <!-- ZAKŁADKA B: SKLEP I PERSONALIZACJA AWATARA                      -->
-            <!-- =============================================================== -->
-            <section id="section-shop" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Podgląd postaci gracza (Lewa kolumna) -->
-                <div class="bg-zuk-card border border-zuk-border rounded-3xl p-6 flex flex-col items-center justify-between text-center h-fit">
-                    <div class="w-full flex items-center justify-between border-b border-zuk-border pb-3 mb-6">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Twój Awatar 3D</span>
-                        <span id="equipped-badge" class="text-xs font-semibold text-blue-400">Domyślny</span>
-                    </div>
-
-                    <!-- Klockowa postać w stylu Roblox (CSS Art) -->
-                    <div class="relative my-6 flex flex-col items-center">
-                        <!-- Akcesorium na głowie -->
-                        <div id="avatar-hat" class="h-6 flex items-end justify-center mb-0.5 transition-all"></div>
-                        <!-- Głowa -->
-                        <div class="w-14 h-14 rounded-xl bg-amber-300 border-2 border-amber-400/50 flex items-center justify-center gap-2.5 shadow-md relative">
-                            <div class="w-2 h-2.5 rounded-full bg-slate-900"></div>
-                            <div class="w-2 h-2.5 rounded-full bg-slate-900"></div>
-                            <div class="w-4 h-1.5 border-b-2 border-slate-900 rounded-full absolute bottom-3"></div>
-                        </div>
-                        <!-- Tułów + Ręce -->
-                        <div class="flex items-start gap-1 mt-1">
-                            <div class="w-6 h-16 rounded-lg bg-amber-300 border border-amber-400/40"></div>
-                            <div id="avatar-torso" class="w-16 h-16 rounded-xl bg-blue-600 border-2 border-white/10 shadow-lg flex items-center justify-center font-black text-white/30 text-xl transition-colors">
-                                Z
-                            </div>
-                            <div class="w-6 h-16 rounded-lg bg-amber-300 border border-amber-400/40"></div>
-                        </div>
-                        <!-- Nogi -->
-                        <div class="flex gap-1.5 mt-1">
-                            <div class="w-7 h-16 rounded-lg bg-slate-700"></div>
-                            <div class="w-7 h-16 rounded-lg bg-slate-700"></div>
-                        </div>
-                    </div>
-
-                    <p class="text-xs text-slate-400 mt-4">
-                        Wybrany wygląd będzie widoczny dla innych graczy w trybie Multiplayer!
-                    </p>
-                </div>
-
-                <!-- Katalog przedmiotów w sklepie (Prawa kolumna - 2/3 szerokości) -->
-                <div class="lg:col-span-2 space-y-6">
-                    <div>
-                        <h3 class="text-xl font-extrabold text-white">Sklep Zukarox</h3>
-                        <p class="text-xs text-slate-400">Wydaj swoje ZukCoins (ZC) na unikalne kolory i dodatki dla postaci</p>
-                    </div>
-
-                    <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- Przedmioty renderowane z JS -->
-                    </div>
-                </div>
-            </section>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- LOGIKA APLIKACJI (KONTA, WALUTA, SKLEP, PROTOKOŁY .EXE)               -->
-    <!-- ===================================================================== -->
+    <!-- ==================== PORTAL LOGIC ==================== -->
     <script>
-        // Konfiguracja domyślna (można zmienić w UI lub podpiąć serwer z kolejnego kroku)
-        let SERVER_URL = localStorage.getItem('zukarox_server_url') || 'http://localhost:3000';
-        document.getElementById('server-url-input').value = SERVER_URL;
-
-        // Domyślna lista gier na platformie
+        // Default Games List
         const DEFAULT_GAMES = [
             {
-                id: 'obby-tower',
-                title: 'Mega Obby Wieża',
-                author: 'ZukaroxOfficial',
-                players: 24,
-                gradient: 'from-blue-600 to-cyan-500',
-                description: 'Pokonaj 50 lewitujących klocków i zdobądź szczyt wieży!'
+                id: "classic-crossroads",
+                title: "Zukarox Crossroads",
+                creator: "Zuk4ro",
+                genre: "Classic",
+                players: 84,
+                color: "#1b4d96"
             },
             {
-                id: 'baseplate-sandbox',
-                title: 'Klasyczny Baseplate 3D',
-                author: 'Zuk4ro',
-                players: 12,
-                gradient: 'from-emerald-600 to-teal-500',
-                description: 'Otwarta mapa testowa do spotkań ze znajomymi na serwerze.'
+                id: "navy-obby",
+                title: "Mega Dark Blue Obby [50 Stages]",
+                creator: "BrickBuilder11",
+                genre: "Obby",
+                players: 52,
+                color: "#0f326b"
             },
             {
-                id: 'neon-arena',
-                title: 'Neonowa Arena Skoków',
-                author: 'BuilderPro',
-                players: 8,
-                gradient: 'from-purple-600 to-pink-500',
-                description: 'Dynamiczny tor przeszkód w klimacie cyberpunk.'
+                id: "zuk-city",
+                title: "Welcome to Zukarox City!",
+                creator: "AdminZuk",
+                genre: "Town",
+                players: 119,
+                color: "#2563eb"
+            },
+            {
+                id: "sword-fight",
+                title: "Sword Fight on the Heights IV",
+                creator: "ClassicDev",
+                genre: "Classic",
+                players: 41,
+                color: "#1e3a8a"
             }
         ];
 
-        // Asortyment sklepu za ZukCoins
-        const SHOP_ITEMS = [
-            {
-                id: 'skin-crimson',
-                name: 'Karmazynowy Pancerz',
-                type: 'skin',
-                colorClass: 'bg-rose-600',
-                hex: '#e11d48',
-                price: 30,
-                desc: 'Ognista czerwona bluza dla Twojej postaci.'
-            },
-            {
-                id: 'skin-emerald',
-                name: 'Szmaragdowy Wojownik',
-                type: 'skin',
-                colorClass: 'bg-emerald-600',
-                hex: '#059669',
-                price: 40,
-                desc: 'Klasyczny zielony strój odkrywcy.'
-            },
-            {
-                id: 'hat-crown',
-                name: 'Złota Korona Króla',
-                type: 'hat',
-                hatHtml: '<div class="w-12 h-5 bg-gradient-to-t from-amber-500 to-yellow-300 rounded-t-md border border-yellow-200 shadow-lg shadow-amber-500/40 flex justify-around items-center px-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span></div>',
-                price: 70,
-                desc: 'Luksusowa korona pokazująca Twój status.'
-            },
-            {
-                id: 'hat-cap',
-                name: 'Czapka Zukarox Dev',
-                type: 'hat',
-                hatHtml: '<div class="w-14 h-4 bg-blue-500 rounded-t-full relative"><div class="w-16 h-1.5 bg-blue-400 rounded-full absolute -bottom-0.5 -left-1"></div></div>',
-                price: 25,
-                desc: 'Niebieska czapka z daszkiem dla twórców map.'
-            }
+        // Catalog Items (Purchased with Zuxi's)
+        const CATALOG_ITEMS = [
+            { id: "navy-cap", name: "Navy Builder Visor", price: 25, type: "hat", color: "#0d2c61" },
+            { id: "white-tophat", name: "White Gentleman TopHat", price: 50, type: "hat", color: "#f8fafc" },
+            { id: "royal-crown", name: "Dark Blue Zuxi Crown", price: 75, type: "hat", color: "#1d4ed8" },
+            { id: "gold-shades", name: "Classic Builder Shades", price: 40, type: "hat", color: "#0f172a" }
         ];
 
         let currentUser = null;
+        let currentGenre = "All";
 
-        // Inicjalizacja przy starcie strony
-        window.addEventListener('DOMContentLoaded', () => {
-            checkServerHealth();
-            const savedSession = localStorage.getItem('zukarox_session');
-            if (savedSession) {
-                try {
-                    currentUser = JSON.parse(savedSession);
-                    showDashboard();
-                } catch (e) {
-                    localStorage.removeItem('zukarox_session');
-                }
+        // Initialize Portal State on Load
+        window.onload = function() {
+            const savedUser = localStorage.getItem("zukarox_user");
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showPortal();
             }
-        });
-
-        // Sprawdzenie, czy backend Node.js jest uruchomiony
-        async function checkServerHealth() {
-            const dot = document.getElementById('server-dot');
-            const text = document.getElementById('server-status-text');
-            try {
-                const controller = new AbortController();
-                const timeout = setTimeout(() => controller.abort(), 1500);
-                const res = await fetch(`${SERVER_URL}/api/health`, { signal: controller.signal });
-                clearTimeout(timeout);
-                if (res.ok) {
-                    dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                    text.textContent = 'Połączono z serwerem hostingu';
-                    return true;
-                }
-            } catch (_) {
-                // Brak uruchomionego serwera — płynne przejście w tryb lokalny
+            const savedServer = localStorage.getItem("zukarox_server_url");
+            if (savedServer) {
+                document.getElementById("server-url-input").value = savedServer;
             }
-            dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-            text.textContent = 'Tryb lokalny (gotowy do testów)';
-            return false;
-        }
+        };
 
-        function toggleServerConfig() {
-            document.getElementById('server-config-box').classList.toggle('hidden');
-        }
+        // Switch between Login and Sign Up tabs
+        function toggleAuthMode(mode) {
+            const loginForm = document.getElementById("login-form");
+            const regForm = document.getElementById("register-form");
+            const tabLogin = document.getElementById("auth-tab-login");
+            const tabReg = document.getElementById("auth-tab-register");
 
-        function saveServerUrl() {
-            const val = document.getElementById('server-url-input').value.trim().replace(/\/$/, '');
-            if (val) {
-                SERVER_URL = val;
-                localStorage.setItem('zukarox_server_url', SERVER_URL);
-                showToast('Zapisano adres serwera: ' + SERVER_URL, 'info');
-                checkServerHealth();
-            }
-        }
-
-        // Przełączanie zakładek Logowanie / Rejestracja
-        function switchAuthTab(tab) {
-            const loginForm = document.getElementById('login-form');
-            const regForm = document.getElementById('register-form');
-            const tabLogin = document.getElementById('tab-login');
-            const tabReg = document.getElementById('tab-register');
-
-            if (tab === 'login') {
-                loginForm.classList.remove('hidden');
-                regForm.classList.add('hidden');
-                tabLogin.className = 'py-2 text-sm font-bold rounded-lg bg-blue-600 text-white transition';
-                tabReg.className = 'py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition';
+            if (mode === "login") {
+                loginForm.classList.remove("hidden");
+                regForm.classList.add("hidden");
+                tabLogin.className = "py-2.5 bg-white text-[#0d2c61] border-r border-[#b6c5d8] cursor-pointer";
+                tabReg.className = "py-2.5 bg-[#e2eaf5] text-slate-600 hover:text-[#0d2c61] cursor-pointer";
             } else {
-                loginForm.classList.add('hidden');
-                regForm.classList.remove('hidden');
-                tabReg.className = 'py-2 text-sm font-bold rounded-lg bg-emerald-600 text-white transition';
-                tabLogin.className = 'py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition';
+                loginForm.classList.add("hidden");
+                regForm.classList.remove("hidden");
+                tabReg.className = "py-2.5 bg-white text-[#0d2c61] cursor-pointer";
+                tabLogin.className = "py-2.5 bg-[#e2eaf5] text-slate-600 border-r border-[#b6c5d8] hover:text-[#0d2c61] cursor-pointer";
             }
         }
 
-        // Rejestracja nowego konta (+100 ZukCoins na start)
-        async function handleRegister(e) {
+        // Handle Account Creation (+100 Zuxi's)
+        function handleRegister(e) {
             e.preventDefault();
-            const username = document.getElementById('reg-username').value.trim();
-            const password = document.getElementById('reg-password').value;
+            const username = document.getElementById("reg-username").value.trim();
+            const password = document.getElementById("reg-password").value;
+            if (!username) return;
 
-            try {
-                // Próba rejestracji przez API serwera (jeśli działa)
-                const res = await fetch(`${SERVER_URL}/api/register`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username, password })
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.error || 'Błąd rejestracji');
-                loginSuccess(data.user);
-                showToast('Konto utworzone na serwerze! +100 ZC', 'success');
-                return;
-            } catch (err) {
-                // Fallback lokalny, gdy serwer nie jest jeszcze uruchomiony
-                const users = JSON.parse(localStorage.getItem('zukarox_users') || '{}');
-                if (users[username.toLowerCase()]) {
-                    showToast('Taki nick jest już zajęty!', 'error');
+            const newUser = {
+                username: username,
+                password: password,
+                zuxis: 100,
+                ownedItems: [],
+                equippedHat: null,
+                token: "zuk_" + Math.random().toString(36).substring(2, 10)
+            };
+
+            localStorage.setItem("zukarox_user", JSON.stringify(newUser));
+            currentUser = newUser;
+            showPortal();
+            showNotice(`Welcome to Zukarox, ${username}! You received 100 free Zuxi's.`);
+        }
+
+        // Handle Login
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById("login-username").value.trim();
+            if (!username) return;
+
+            const existing = localStorage.getItem("zukarox_user");
+            if (existing) {
+                const parsed = JSON.parse(existing);
+                if (parsed.username.toLowerCase() === username.toLowerCase()) {
+                    currentUser = parsed;
+                    showPortal();
                     return;
                 }
-                const newUser = {
-                    username,
-                    password,
-                    token: 'tok_' + Math.random().toString(36).substring(2, 12),
-                    coins: 100,
-                    inventory: [],
-                    equippedSkin: null,
-                    equippedHat: null
-                };
-                users[username.toLowerCase()] = newUser;
-                localStorage.setItem('zukarox_users', JSON.stringify(users));
-                loginSuccess(newUser);
-                showToast('Witaj w Zukarox! Otrzymałeś 100 ZukCoins!', 'success');
             }
+
+            // Create session if account not stored locally yet
+            currentUser = {
+                username: username,
+                zuxis: 100,
+                ownedItems: [],
+                equippedHat: null,
+                token: "zuk_" + Math.random().toString(36).substring(2, 10)
+            };
+            localStorage.setItem("zukarox_user", JSON.stringify(currentUser));
+            showPortal();
         }
 
-        // Logowanie istniejącego użytkownika
-        async function handleLogin(e) {
-            e.preventDefault();
-            const username = document.getElementById('login-username').value.trim();
-            const password = document.getElementById('login-password').value;
-
-            try {
-                const res = await fetch(`${SERVER_URL}/api/login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username, password })
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.error || 'Błędny login lub hasło');
-                loginSuccess(data.user);
-                showToast('Zalogowano pomyślnie!', 'success');
-                return;
-            } catch (err) {
-                const users = JSON.parse(localStorage.getItem('zukarox_users') || '{}');
-                const found = users[username.toLowerCase()];
-                if (!found || found.password !== password) {
-                    showToast('Nieprawidłowy nick lub hasło (załóż konto w zakładce Rejestracja).', 'error');
-                    return;
-                }
-                loginSuccess(found);
-                showToast('Zalogowano pomyślnie!', 'success');
-            }
-        }
-
-        function loginSuccess(user) {
-            currentUser = user;
-            localStorage.setItem('zukarox_session', JSON.stringify(user));
-            showDashboard();
-        }
-
-        function handleLogout() {
+        function logoutUser() {
             currentUser = null;
-            localStorage.removeItem('zukarox_session');
-            document.getElementById('dashboard-view').classList.add('hidden');
-            document.getElementById('auth-view').classList.remove('hidden');
-            showToast('Wylogowano z konta.', 'info');
+            document.getElementById("portal-view").classList.add("hidden");
+            document.getElementById("main-subnav").classList.add("hidden");
+            document.getElementById("user-header-box").classList.add("hidden");
+            document.getElementById("guest-header-box").classList.remove("hidden");
+            document.getElementById("auth-view").classList.remove("hidden");
         }
 
-        // Wyświetlenie Main Menu i odświeżenie danych gracza
-        function showDashboard() {
-            document.getElementById('auth-view').classList.add('hidden');
-            document.getElementById('dashboard-view').classList.remove('hidden');
+        function showPortal() {
+            document.getElementById("auth-view").classList.add("hidden");
+            document.getElementById("guest-header-box").classList.add("hidden");
+            document.getElementById("portal-view").classList.remove("hidden");
+            document.getElementById("main-subnav").classList.remove("hidden");
+            document.getElementById("user-header-box").classList.remove("hidden");
+
             updateUserUI();
             renderGames();
-            renderShop();
+            renderCatalog();
+            renderAvatarPreview();
         }
 
         function updateUserUI() {
             if (!currentUser) return;
-            document.getElementById('user-display-name').textContent = currentUser.username;
-            document.getElementById('welcome-username').textContent = currentUser.username;
-            document.getElementById('user-balance').textContent = `${currentUser.coins} ZC`;
+            localStorage.setItem("zukarox_user", JSON.stringify(currentUser));
+            document.getElementById("header-username").textContent = currentUser.username;
+            document.getElementById("header-zuxis").textContent = currentUser.zuxis;
+            document.getElementById("catalog-balance").textContent = currentUser.zuxis;
+            document.getElementById("profile-username").textContent = currentUser.username;
+            document.getElementById("profile-zuxis").textContent = currentUser.zuxis;
 
-            // Aktualizacja podglądu awatara
-            const torso = document.getElementById('avatar-torso');
-            const hat = document.getElementById('avatar-hat');
-            const badge = document.getElementById('equipped-badge');
-
-            const skinItem = SHOP_ITEMS.find(i => i.id === currentUser.equippedSkin);
-            torso.className = `w-16 h-16 rounded-xl ${skinItem ? skinItem.colorClass : 'bg-blue-600'} border-2 border-white/10 shadow-lg flex items-center justify-center font-black text-white/30 text-xl transition-colors`;
-
-            const hatItem = SHOP_ITEMS.find(i => i.id === currentUser.equippedHat);
-            hat.innerHTML = hatItem ? hatItem.hatHtml : '';
-
-            badge.textContent = (skinItem || hatItem) ? 'Spersonalizowany' : 'Domyślny';
-
-            // Zapis stanu lokalnego
-            localStorage.setItem('zukarox_session', JSON.stringify(currentUser));
-            const users = JSON.parse(localStorage.getItem('zukarox_users') || '{}');
-            if (users[currentUser.username.toLowerCase()]) {
-                users[currentUser.username.toLowerCase()] = currentUser;
-                localStorage.setItem('zukarox_users', JSON.stringify(users));
-            }
+            const hatObj = CATALOG_ITEMS.find(i => i.id === currentUser.equippedHat);
+            document.getElementById("profile-equipped").textContent = hatObj ? hatObj.name : "None";
         }
 
-        // Przełączanie między zakładką Gry a Sklepem
-        function switchMainTab(tab) {
-            const secGames = document.getElementById('section-games');
-            const secShop = document.getElementById('section-shop');
-            const navGames = document.getElementById('nav-games');
-            const navShop = document.getElementById('nav-shop');
-
-            if (tab === 'games') {
-                secGames.classList.remove('hidden');
-                secShop.classList.add('hidden');
-                navGames.className = 'px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs sm:text-sm font-bold transition';
-                navShop.className = 'px-4 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs sm:text-sm font-bold transition';
-            } else {
-                secGames.classList.add('hidden');
-                secShop.classList.remove('hidden');
-                navShop.className = 'px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs sm:text-sm font-bold transition';
-                navGames.className = 'px-4 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs sm:text-sm font-bold transition';
-            }
+        // Switch Navigation Tabs
+        function switchView(viewName) {
+            ["games", "catalog", "build", "profile"].forEach(v => {
+                document.getElementById("view-" + v).classList.add("hidden");
+                document.getElementById("tab-" + v).classList.remove("nav-tab-active");
+            });
+            document.getElementById("view-" + viewName).classList.remove("hidden");
+            document.getElementById("tab-" + viewName).classList.add("nav-tab-active");
+            if (viewName === "profile") renderAvatarPreview();
         }
 
-        // Renderowanie kafelków gier
+        // Render Games Grid
+        function getAllGames() {
+            const custom = JSON.parse(localStorage.getItem("zukarox_custom_games") || "[]");
+            return [...custom, ...DEFAULT_GAMES];
+        }
+
+        function filterGames(genre) {
+            currentGenre = genre;
+            renderGames();
+        }
+
         function renderGames() {
-            const customMaps = JSON.parse(localStorage.getItem('zukarox_custom_maps') || '[]');
-            const allGames = [...DEFAULT_GAMES, ...customMaps];
-            const grid = document.getElementById('games-grid');
+            const grid = document.getElementById("games-grid");
+            const search = (document.getElementById("game-search").value || "").toLowerCase();
+            const games = getAllGames().filter(g => {
+                const matchesGenre = currentGenre === "All" || g.genre === currentGenre;
+                const matchesQuery = g.title.toLowerCase().includes(search) || g.creator.toLowerCase().includes(search);
+                return matchesGenre && matchesQuery;
+            });
 
-            grid.innerHTML = allGames.map(game => `
-                <div class="group bg-zuk-card hover:bg-zuk-hover border border-zuk-border hover:border-blue-500/50 rounded-3xl overflow-hidden transition-all duration-200 flex flex-col shadow-lg">
-                    <!-- Miniatura 3D -->
-                    <div class="h-40 bg-gradient-to-br ${game.gradient || 'from-indigo-600 to-blue-600'} p-5 flex flex-col justify-between relative overflow-hidden">
-                        <div class="flex justify-between items-start z-10">
-                            <span class="px-2.5 py-1 rounded-lg bg-black/40 backdrop-blur-sm text-[11px] font-bold text-white flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                ${game.players || 1} online
-                            </span>
+            grid.innerHTML = games.map(game => `
+                <div class="game-card-2011 rounded-[2px] overflow-hidden flex flex-col">
+                    <!-- 2011 Blocky Thumbnail -->
+                    <div class="h-28 relative border-b border-slate-300 flex items-center justify-center" style="background: linear-gradient(180deg, #93c5fd 0%, #dbeafe 70%, #2e7d32 71%, #1b5e20 100%);">
+                        <div class="w-14 h-12 border-2 border-[#061530] shadow-md flex items-center justify-center text-white font-black text-lg" style="background-color: ${game.color};">
+                            Z
                         </div>
-                        <div class="z-10">
-                            <span class="text-[11px] font-semibold text-white/80">Autor: @${game.author}</span>
-                        </div>
-                        <!-- Dekoracyjny sześcian w tle -->
-                        <div class="w-24 h-24 rounded-2xl bg-white/10 rotate-12 absolute -right-4 -bottom-6 group-hover:scale-110 transition-transform"></div>
+                        <span class="absolute top-1.5 left-1.5 bg-[#0d2c61]/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-[2px]">
+                            ${game.genre}
+                        </span>
                     </div>
-
-                    <!-- Opis i przycisk GRAJ -->
-                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                    <div class="p-2.5 flex-1 flex flex-col justify-between">
                         <div>
-                            <h4 class="text-base font-extrabold text-white group-hover:text-blue-400 transition">${game.title}</h4>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">${game.description}</p>
+                            <h3 class="font-bold text-sm text-[#0d2c61] leading-tight line-clamp-1" title="${game.title}">${game.title}</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Creator: <span class="text-[#1b4d96] font-semibold">${game.creator}</span></p>
+                            <p class="text-[11px] text-emerald-700 font-semibold mt-0.5">${game.players} players online</p>
                         </div>
-                        <button onclick="launchGame('${game.id}', '${game.title.replace(/'/g, "\\'")}')" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs tracking-wide transition flex items-center justify-center gap-2 shadow-md shadow-emerald-500/15">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            <span>GRAJ (.EXE)</span>
+                        <button onclick="playGame('${game.id}', '${game.title.replace(/'/g, "")}')" class="btn-green-2011 w-full mt-2.5 py-1.5 rounded-[2px] font-bold text-xs tracking-wide cursor-pointer">
+                            ► PLAY
                         </button>
                     </div>
                 </div>
-            `).join('');
+            `).join("");
         }
 
-        // Wgrywanie mapy JSON wyeksportowanej ze Studio
+        // Upload JSON Map from Studio
         function uploadCustomMap(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = (e) => {
+            reader.onload = function(e) {
                 try {
-                    const parsed = JSON.parse(e.target.result);
-                    const customMaps = JSON.parse(localStorage.getItem('zukarox_custom_maps') || '[]');
-                    const mapTitle = parsed.name || file.name.replace('.json', '');
-                    customMaps.push({
-                        id: 'custom-' + Date.now(),
-                        title: mapTitle,
-                        author: currentUser.username,
+                    const data = JSON.parse(e.target.result);
+                    const mapName = file.name.replace(".json", "") || "My Custom Place";
+                    const customGames = JSON.parse(localStorage.getItem("zukarox_custom_games") || "[]");
+                    customGames.unshift({
+                        id: "custom-" + Date.now(),
+                        title: mapName,
+                        creator: currentUser ? currentUser.username : "Builder",
+                        genre: "Classic",
                         players: 1,
-                        gradient: 'from-amber-600 to-orange-500',
-                        description: 'Własna mapa wczytana z pliku JSON.'
+                        color: "#0d2c61",
+                        partsCount: Array.isArray(data) ? data.length : 10
                     });
-                    localStorage.setItem('zukarox_custom_maps', JSON.stringify(customMaps));
+                    localStorage.setItem("zukarox_custom_games", JSON.stringify(customGames));
                     renderGames();
-                    showToast(`Dodano mapę "${mapTitle}" do Main Menu!`, 'success');
+                    showNotice(`Map "${mapName}" published to Zukarox Games!`);
                 } catch (err) {
-                    showToast('Nieprawidłowy plik mapy JSON.', 'error');
+                    showNotice("Invalid map file. Please upload a valid .json exported from Zukarox Studio.");
                 }
             };
             reader.readAsText(file);
         }
 
-        // Renderowanie sklepu za ZukCoins
-        function renderShop() {
-            const grid = document.getElementById('shop-grid');
-            grid.innerHTML = SHOP_ITEMS.map(item => {
-                const owned = currentUser.inventory.includes(item.id);
-                const equipped = currentUser.equippedSkin === item.id || currentUser.equippedHat === item.id;
+        // Render Zuxi Catalog
+        function renderCatalog() {
+            const grid = document.getElementById("catalog-grid");
+            grid.innerHTML = CATALOG_ITEMS.map(item => {
+                const owned = currentUser && currentUser.ownedItems.includes(item.id);
+                const equipped = currentUser && currentUser.equippedHat === item.id;
 
-                let btnHtml = '';
+                let actionBtn = "";
                 if (equipped) {
-                    btnHtml = `<button onclick="unequipItem('${item.type}')" class="w-full py-2.5 rounded-xl bg-slate-700 text-white text-xs font-bold transition">Założono (Zdejmij)</button>`;
+                    actionBtn = `<button onclick="equipItem(null)" class="btn-white-2011 w-full py-1 rounded-[2px] text-xs font-bold cursor-pointer">Unequip</button>`;
                 } else if (owned) {
-                    btnHtml = `<button onclick="equipItem('${item.id}')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">Załóż na postać</button>`;
+                    actionBtn = `<button onclick="equipItem('${item.id}')" class="btn-blue-2011 w-full py-1 rounded-[2px] text-xs font-bold cursor-pointer">Wear Item</button>`;
                 } else {
-                    btnHtml = `
-                        <button onclick="buyItem('${item.id}')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
-                            <span>Kup za ${item.price} ZC</span>
-                        </button>
-                    `;
+                    actionBtn = `<button onclick="buyItem('${item.id}')" class="btn-green-2011 w-full py-1 rounded-[2px] text-xs font-bold cursor-pointer">Buy (${item.price} Zuxi's)</button>`;
                 }
 
                 return `
-                    <div class="bg-zuk-card border ${equipped ? 'border-blue-500' : 'border-zuk-border'} rounded-2xl p-4 flex flex-col justify-between gap-4">
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-12 h-12 rounded-xl bg-zuk-bg border border-zuk-border flex items-center justify-center shrink-0">
-                                ${item.type === 'skin' 
-                                    ? `<div class="w-7 h-7 rounded-lg ${item.colorClass}"></div>`
-                                    : item.hatHtml}
+                    <div class="panel-2011 rounded-[2px] p-3 flex flex-col justify-between bg-white">
+                        <div>
+                            <div class="h-24 bg-[#eef4fc] border border-slate-300 rounded-[2px] flex items-center justify-center mb-2">
+                                <div class="w-12 h-8 border-2 border-[#061530] rounded-t-[3px] shadow" style="background-color: ${item.color};"></div>
                             </div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <h4 class="text-sm font-bold text-white">${item.name}</h4>
-                                </div>
-                                <p class="text-xs text-slate-400 mt-0.5">${item.desc}</p>
-                            </div>
+                            <h4 class="font-bold text-xs text-[#0d2c61]">${item.name}</h4>
+                            <p class="text-xs font-bold text-amber-600 mt-0.5">${item.price} Zuxi's</p>
                         </div>
-                        ${btnHtml}
+                        <div class="mt-2.5">${actionBtn}</div>
                     </div>
                 `;
-            }).join('');
+            }).join("");
         }
 
         function buyItem(itemId) {
-            const item = SHOP_ITEMS.find(i => i.id === itemId);
-            if (!item || currentUser.inventory.includes(itemId)) return;
-
-            if (currentUser.coins < item.price) {
-                showToast(`Za mało ZukCoins! Brakuje Ci ${item.price - currentUser.coins} ZC.`, 'error');
+            const item = CATALOG_ITEMS.find(i => i.id === itemId);
+            if (!item || !currentUser) return;
+            if (currentUser.zuxis < item.price) {
+                showNotice("Not enough Zuxi's! Claim your daily bonus in the Build tab.");
                 return;
             }
-
-            currentUser.coins -= item.price;
-            currentUser.inventory.push(itemId);
-            equipItem(itemId, false);
-            showToast(`Kupiono: ${item.name} (-${item.price} ZC)`, 'success');
-        }
-
-        function equipItem(itemId, notify = true) {
-            const item = SHOP_ITEMS.find(i => i.id === itemId);
-            if (!item) return;
-            if (item.type === 'skin') currentUser.equippedSkin = itemId;
-            if (item.type === 'hat') currentUser.equippedHat = itemId;
+            currentUser.zuxis -= item.price;
+            currentUser.ownedItems.push(item.id);
+            currentUser.equippedHat = item.id;
             updateUserUI();
-            renderShop();
-            if (notify) showToast(`Założono: ${item.name}`, 'info');
+            renderCatalog();
+            showNotice(`Purchased and equipped "${item.name}" for ${item.price} Zuxi's!`);
         }
 
-        function unequipItem(type) {
-            if (type === 'skin') currentUser.equippedSkin = null;
-            if (type === 'hat') currentUser.equippedHat = null;
+        function equipItem(itemId) {
+            if (!currentUser) return;
+            currentUser.equippedHat = itemId;
             updateUserUI();
-            renderShop();
+            renderCatalog();
+            renderAvatarPreview();
         }
 
-        // Wywołanie protokołu ZukaroxLauncher.exe
-        function launchGame(mapId, mapTitle) {
-            const uri = `zukarox://play?mapId=${encodeURIComponent(mapId)}&user=${encodeURIComponent(currentUser.username)}&token=${encodeURIComponent(currentUser.token)}`;
-            openProtocolModal(
-                `Uruchamianie: ${mapTitle}`,
-                'Łączenie z ZukaroxLauncher.exe...',
-                'Przeglądarka wysyła sygnał do aplikacji ZukaroxLauncher.exe na Twoim komputerze, aby dołączyć do pokoju Multiplayer.',
-                uri
-            );
-            window.location.href = uri;
+        function claimDailyZuxis() {
+            if (!currentUser) return;
+            currentUser.zuxis += 25;
+            updateUserUI();
+            showNotice("You received +25 Zuxi's Builder Bonus!");
         }
 
-        // Wywołanie protokołu ZukaroxStudio.exe
-        function openStudioExe() {
-            const uri = `zukarox-studio://open?user=${encodeURIComponent(currentUser.username)}&token=${encodeURIComponent(currentUser.token)}`;
-            openProtocolModal(
-                'Zukarox Studio 3D (.exe)',
-                'Otwieranie edytora map na komputerze...',
-                'Jeśli masz już zainstalowany program ZukaroxStudio-Setup.exe (z Etapu 2 i 4), otworzy się on automatycznie.',
-                uri
-            );
-            window.location.href = uri;
+        // Render 2011 Character SVG in Profile
+        function renderAvatarPreview() {
+            const box = document.getElementById("avatar-preview-box");
+            if (!box || !currentUser) return;
+            const hat = CATALOG_ITEMS.find(i => i.id === currentUser.equippedHat);
+            const hatSvg = hat
+                ? `<rect x="64" y="22" width="52" height="14" rx="2" fill="${hat.color}" stroke="#061530" stroke-width="2"/>`
+                : "";
+
+            box.innerHTML = `
+                <svg class="w-36 h-40" viewBox="0 0 180 190">
+                    <!-- Legs (Dark Blue) -->
+                    <rect x="68" y="122" width="20" height="45" fill="#0d2c61" stroke="#061530" stroke-width="2"/>
+                    <rect x="92" y="122" width="20" height="45" fill="#0d2c61" stroke="#061530" stroke-width="2"/>
+                    <!-- Torso (White & Dark Blue) -->
+                    <rect x="65" y="72" width="50" height="50" fill="#1b4d96" stroke="#061530" stroke-width="2"/>
+                    <text x="90" y="103" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="900">Z</text>
+                    <!-- Arms -->
+                    <rect x="46" y="72" width="17" height="46" fill="#facc15" stroke="#061530" stroke-width="2"/>
+                    <rect x="117" y="72" width="17" height="46" fill="#facc15" stroke="#061530" stroke-width="2"/>
+                    <!-- Head -->
+                    <rect x="72" y="36" width="36" height="34" rx="5" fill="#facc15" stroke="#061530" stroke-width="2"/>
+                    <circle cx="82" cy="50" r="2.5" fill="#061530"/>
+                    <circle cx="98" cy="50" r="2.5" fill="#061530"/>
+                    <path d="M82 59 Q90 65 98 59" stroke="#061530" stroke-width="2" fill="none"/>
+                    ${hatSvg}
+                </svg>
+            `;
         }
 
-        function openProtocolModal(title, subtitle, desc, uri) {
-            document.getElementById('modal-title').textContent = title;
-            document.getElementById('modal-subtitle').textContent = subtitle;
-            document.getElementById('modal-desc').textContent = desc;
-            document.getElementById('modal-uri').textContent = uri;
-            document.getElementById('protocol-modal').classList.remove('hidden');
+        // Launch Game via Custom Protocol (zukarox://)
+        function playGame(mapId, title) {
+            const serverUrl = encodeURIComponent(document.getElementById("server-url-input").value || "http://localhost:3000");
+            const token = currentUser ? currentUser.token : "guest";
+            const protocolUri = `zukarox://play?mapId=${mapId}&token=${token}&server=${serverUrl}`;
+
+            launchDesktopApp(protocolUri, `Connecting to "${title}"...`);
         }
 
-        function closeProtocolModal() {
-            document.getElementById('protocol-modal').classList.add('hidden');
-        }
+        function launchDesktopApp(uri, statusText) {
+            const overlay = document.getElementById("modal-overlay");
+            const titleEl = document.getElementById("modal-title");
+            const bodyEl = document.getElementById("modal-body");
+            const progWrap = document.getElementById("modal-progress-wrap");
+            const progBar = document.getElementById("modal-progress-bar");
 
-        // System estetycznych powiadomień
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const colors = {
-                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
-                error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
-                info: 'bg-slate-900/95 border-blue-500/50 text-slate-200'
-            };
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-md shadow-xl text-xs font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type]}`;
-            toast.textContent = message;
-            container.appendChild(toast);
+            titleEl.textContent = "Zukarox Launcher";
+            bodyEl.innerHTML = `<strong>${statusText}</strong><br><span class="text-xs text-slate-500">Protocol: <code>${uri}</code></span>`;
+            progWrap.classList.remove("hidden");
+            progBar.style.width = "15%";
+            overlay.classList.remove("hidden");
 
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
+            setTimeout(() => { progBar.style.width = "65%"; }, 300);
             setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
+                progBar.style.width = "100%";
+                window.location.href = uri;
+            }, 750);
+        }
+
+        function saveServerUrl() {
+            const url = document.getElementById("server-url-input").value.trim();
+            localStorage.setItem("zukarox_server_url", url);
+            showNotice("Multiplayer server URL saved: " + url);
+        }
+
+        function showNotice(message) {
+            document.getElementById("modal-title").textContent = "Zukarox";
+            document.getElementById("modal-body").textContent = message;
+            document.getElementById("modal-progress-wrap").classList.add("hidden");
+            document.getElementById("modal-overlay").classList.remove("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("modal-overlay").classList.add("hidden");
         }
     </script>
 </body>
