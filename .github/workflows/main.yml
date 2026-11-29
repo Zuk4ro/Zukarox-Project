@@ -12,6 +12,7 @@ jobs:
         with:
           version: 4.3.0
           use-dotnet: false
+          include-templates: true
       - name: Build Studio
         working-directory: ./studio
         run: |
@@ -26,7 +27,9 @@ jobs:
         with:
           name: ZukaroxStudio-Windows
           path: studio/build/ZukaroxStudio.exe
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: ZukaroxLauncher-Windows
           path: client/build/ZukaroxLauncher.exe
+          if-no-files-found: error
