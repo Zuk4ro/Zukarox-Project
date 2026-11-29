@@ -1,0 +1,32 @@
+name: Build Zukarox Windows
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+jobs:
+  build-godot-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+      - name: Build Studio
+        working-directory: ./studio
+        run: |
+          mkdir build
+          godot --headless --export-release "Windows Desktop" "build/ZukaroxStudio.exe"
+      - name: Build Launcher
+        working-directory: ./client
+        run: |
+          mkdir build
+          godot --headless --export-release "Windows Desktop" "build/ZukaroxLauncher.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZukaroxStudio-Windows
+          path: studio/build/ZukaroxStudio.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZukaroxLauncher-Windows
+          path: client/build/ZukaroxLauncher.exe
