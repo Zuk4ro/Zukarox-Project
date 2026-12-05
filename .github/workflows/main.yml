@@ -3,31 +3,37 @@ on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
+
 jobs:
   build-godot-exe:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: chickensoft-games/setup-godot@v2
         with:
           version: 4.3.0
           use-dotnet: false
           include-templates: true
+
       - name: Build Studio
         working-directory: ./studio
         run: |
-          mkdir build
+          New-Item -ItemType Directory -Force -Path build
           godot --headless --export-release "Windows Desktop" "build/ZukaroxStudio.exe"
+
       - name: Build Launcher
         working-directory: ./client
         run: |
-          mkdir build
+          New-Item -ItemType Directory -Force -Path build
           godot --headless --export-release "Windows Desktop" "build/ZukaroxLauncher.exe"
+
       - uses: actions/upload-artifact@v4
         with:
           name: ZukaroxStudio-Windows
           path: studio/build/ZukaroxStudio.exe
           if-no-files-found: error
+
       - uses: actions/upload-artifact@v4
         with:
           name: ZukaroxLauncher-Windows
